@@ -4,9 +4,10 @@ A separate tennis counterpart to [Matchday](https://github.com/payamashti/matchd
 
 ## Run and test
 
-Requires Node 22+. No packages, build step or credentials required.
+Requires Node 22+. No packages or credentials required. A dependency-free build bundles the app and ranking snapshot into one browser script.
 
 ```
+npm run build
 npm start
 npm test
 npm run verify:providers
@@ -25,6 +26,6 @@ Open http://127.0.0.1:4173. Serve the folder over HTTPS for PWA installation. Gi
 
 ## Maintenance
 
-Run `npm run verify:providers` to refresh bundled ranking/photo snapshots and coverage evidence. Runtime rankings refresh independently, preserving stored portraits when the ranking feed omits them. For releases, update package.json, app.js VERSION, version.json, and sw.js CACHE together. All storage/cache names are Courtday-specific and scope is relative to this site's path.
+Run `npm run verify:providers` to refresh bundled ranking/photo snapshots and coverage evidence. Runtime rankings refresh independently, preserving stored portraits when the ranking feed omits them. For releases, update package.json, app.js VERSION, version.json, index.html asset versions and sw.js CACHE/assets together, then run `npm run build`. `npm test` rebuilds automatically. The initial player picker uses the bundled snapshot immediately, including offline or blocked/slow network conditions; each tour refreshes independently in the background. All storage/cache names are Courtday-specific and scope is relative to this site's path.
 
 See [provider coverage](PROVIDERS.md) and [machine-readable probe results](data/provider-verification.json).

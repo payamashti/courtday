@@ -10,4 +10,4 @@ export function mergePins(pins,players){return pins.map(p=>{const current=player
 export function score(p){return (p.linescores||[]).map(s=>`${s.value??s.displayValue??'–'}${s.tiebreak!=null?'('+s.tiebreak+')':''}`).join('  ')}
 export const state=m=>m.status?.type?.state||'pre';
 export function scheduleWindow(date){const center=new Date(date+'T12:00:00Z');if(!Number.isFinite(center.getTime()))throw Error('Invalid date');const format=d=>d.toISOString().slice(0,10).replaceAll('-','');return format(new Date(center.getTime()-60*86400000))+'-'+format(new Date(center.getTime()+60*86400000))}
-export async function json(url){const r=await fetch(url,{signal:AbortSignal.timeout(15000),cache:'no-store'});if(!r.ok)throw Error(`HTTP ${r.status}`);return r.json()}
+export async function json(url){const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),15000);try{const r=await fetch(url,{signal:controller.signal,cache:'no-store'});if(!r.ok)throw Error(`HTTP ${r.status}`);return await r.json()}finally{clearTimeout(timer)}}
