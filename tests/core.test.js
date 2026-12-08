@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {normalize,rankings,follows,mergePins,score,safe,https,SLAMS} from '../core.js';
+import {normalize,rankings,follows,mergePins,score,safe,https,SLAMS,scheduleWindow} from '../core.js';
 import {readFileSync} from 'node:fs';
 test('snapshot supplies 50 unique ranked singles players for each tour',()=>{const d=JSON.parse(readFileSync(new URL('../data/rankings.json',import.meta.url)));for(const tour of ['atp','wta']){const ps=d.tours[tour].players;assert.equal(ps.length,50);assert.equal(new Set(ps.map(p=>p.id)).size,50);assert.deepEqual(ps.map(p=>p.rank).sort((a,b)=>a-b),Array.from({length:50},(_,i)=>i+1))}});
 const competition={id:'m',competitors:[{id:'1',order:1,athlete:{displayName:'A'}},{id:'2',order:2,athlete:{displayName:'B'}}]};
@@ -12,3 +12,4 @@ test('set scores preserve tiebreak points and walkover empty scores',()=>{assert
 test('all four Slam identities accept source naming',()=>{assert.equal(SLAMS.find(s=>s.pattern.test('French Open')).id,'rg');assert.equal(SLAMS.find(s=>s.pattern.test('US Open')).id,'uso');assert.equal(SLAMS.length,4)});
 test('escape provider text and reject script URLs',()=>{assert.equal(safe('<img>'),'&lt;img&gt;');assert.equal(https('javascript:alert(1)'),'')});
 test('reject incomplete rankings rather than replace a good snapshot',()=>assert.throws(()=>rankings({rankings:[{ranks:[]}]},'atp')));
+test('match centre includes recent results and next-season fixtures across year boundaries',()=>{assert.equal(scheduleWindow('2026-12-08'),'20261009-20270206');assert.throws(()=>scheduleWindow('invalid'))});

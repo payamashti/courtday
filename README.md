@@ -18,7 +18,7 @@ Open http://127.0.0.1:4173. Serve the folder over HTTPS for PWA installation. Gi
 
 - Multi-select latest provider ATP and WTA singles top 50; publication dates and snapshot fallback are visible. Stable tour/player IDs and saved player records keep follows after ranking drops. Follows remain on this browser/device.
 - Independent Australian Open, Roland-Garros, Wimbledon and US Open follows include both singles draws. Combined provider feeds are filtered by draw slug, excluding doubles and opposite-tour duplicates.
-- Live/upcoming/completed matches, local schedule times, per-set and tiebreak scores, conditional current points, 30-second foreground refresh, round-by-round Slam draw browser and archive dates.
+- Live/upcoming/completed matches, local schedule times, a 60-day lookback/lookahead around the selected date, per-set and tiebreak scores, conditional current points, 30-second foreground refresh, round-by-round Slam draw browser and archive dates.
 - Tennis statistics and point history when actually supplied; explicit unavailable states otherwise. No invented points, statistics, rankings or future draw pairings.
 - Player faces and flags where supplied, initials fallback, swipeable ESPN news ranked by followed names/tournaments, article links and general tour news.
 - Separate manifest/app identity, icons, scoped service worker, cached app shell/rankings and version/update controls. No push notifications or offline live scores.
