@@ -1,0 +1,277 @@
+{
+  "checkedAt": "2026-12-08T17:41:42.987Z",
+  "rankings": {
+    "atp": {
+      "count": 50,
+      "published": "2026-12-03T08:00Z"
+    },
+    "wta": {
+      "count": 50,
+      "published": "2026-12-03T08:00Z"
+    }
+  },
+  "slams": [
+    {
+      "slam": "Australian Open",
+      "tour": "atp",
+      "date": "20260125",
+      "count": 239,
+      "rounds": [
+        "Qualifying 1st Round",
+        "Qualifying 2nd Round",
+        "Qualifying Final",
+        "Round 1",
+        "Round 2",
+        "Round 3",
+        "Round 4",
+        "Quarterfinal",
+        "Semifinal",
+        "Final"
+      ],
+      "setScores": 238
+    },
+    {
+      "slam": "Australian Open",
+      "tour": "wta",
+      "date": "20260125",
+      "count": 239,
+      "rounds": [
+        "Qualifying 1st Round",
+        "Qualifying 2nd Round",
+        "Qualifying Final",
+        "Round 1",
+        "Round 2",
+        "Round 3",
+        "Round 4",
+        "Quarterfinal",
+        "Semifinal",
+        "Final"
+      ],
+      "setScores": 238
+    },
+    {
+      "slam": "Roland-Garros",
+      "tour": "atp",
+      "date": "20260607",
+      "count": 237,
+      "rounds": [
+        "Qualifying 1st Round",
+        "Qualifying 2nd Round",
+        "Qualifying Final",
+        "Round 1",
+        "Round 2",
+        "Round 3",
+        "Round 4",
+        "Quarterfinal",
+        "Semifinal",
+        "Final"
+      ],
+      "setScores": 233
+    },
+    {
+      "slam": "Roland-Garros",
+      "tour": "wta",
+      "date": "20260607",
+      "count": 239,
+      "rounds": [
+        "Qualifying 1st Round",
+        "Qualifying 2nd Round",
+        "Qualifying Final",
+        "Round 1",
+        "Round 2",
+        "Round 3",
+        "Round 4",
+        "Quarterfinal",
+        "Semifinal",
+        "Final"
+      ],
+      "setScores": 239
+    },
+    {
+      "slam": "Wimbledon",
+      "tour": "atp",
+      "date": "20260712",
+      "count": 239,
+      "rounds": [
+        "Qualifying 1st Round",
+        "Qualifying 2nd Round",
+        "Qualifying Final",
+        "Round 1",
+        "Round 2",
+        "Round 3",
+        "Round 4",
+        "Quarterfinal",
+        "Semifinal",
+        "Final"
+      ],
+      "setScores": 239
+    },
+    {
+      "slam": "Wimbledon",
+      "tour": "wta",
+      "date": "20260712",
+      "count": 239,
+      "rounds": [
+        "Qualifying 1st Round",
+        "Qualifying 2nd Round",
+        "Qualifying Final",
+        "Round 1",
+        "Round 2",
+        "Round 3",
+        "Round 4",
+        "Quarterfinal",
+        "Semifinal",
+        "Final"
+      ],
+      "setScores": 239
+    },
+    {
+      "slam": "US Open",
+      "tour": "atp",
+      "date": "20260913",
+      "count": 239,
+      "rounds": [
+        "Qualifying 1st Round",
+        "Qualifying 2nd Round",
+        "Qualifying Final",
+        "Round 1",
+        "Round 2",
+        "Round 3",
+        "Round 4",
+        "Quarterfinal",
+        "Semifinal",
+        "Final"
+      ],
+      "setScores": 238
+    },
+    {
+      "slam": "US Open",
+      "tour": "wta",
+      "date": "20260913",
+      "count": 239,
+      "rounds": [
+        "Qualifying 1st Round",
+        "Qualifying 2nd Round",
+        "Qualifying Final",
+        "Round 1",
+        "Round 2",
+        "Round 3",
+        "Round 4",
+        "Quarterfinal",
+        "Semifinal",
+        "Final"
+      ],
+      "setScores": 239
+    }
+  ],
+  "details": [
+    {
+      "slam": "Australian Open",
+      "tour": "atp",
+      "matchId": "168571",
+      "commentaryAvailable": false,
+      "statsSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "pointHistoryCount": 0,
+      "hasCompetitorStats": false
+    },
+    {
+      "slam": "Australian Open",
+      "tour": "wta",
+      "matchId": "168468",
+      "commentaryAvailable": false,
+      "statsSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "pointHistoryCount": 0,
+      "hasCompetitorStats": false
+    },
+    {
+      "slam": "Roland-Garros",
+      "tour": "atp",
+      "matchId": "175668",
+      "commentaryAvailable": false,
+      "statsSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "pointHistoryCount": 0,
+      "hasCompetitorStats": false
+    },
+    {
+      "slam": "Roland-Garros",
+      "tour": "wta",
+      "matchId": "175588",
+      "commentaryAvailable": false,
+      "statsSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "pointHistoryCount": 0,
+      "hasCompetitorStats": false
+    },
+    {
+      "slam": "Wimbledon",
+      "tour": "atp",
+      "matchId": "177491",
+      "commentaryAvailable": false,
+      "statsSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "pointHistoryCount": 0,
+      "hasCompetitorStats": false
+    },
+    {
+      "slam": "Wimbledon",
+      "tour": "wta",
+      "matchId": "177707",
+      "commentaryAvailable": false,
+      "statsSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "pointHistoryCount": 0,
+      "hasCompetitorStats": false
+    },
+    {
+      "slam": "US Open",
+      "tour": "atp",
+      "matchId": "182677",
+      "commentaryAvailable": false,
+      "statsSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "pointHistoryCount": 0,
+      "hasCompetitorStats": false
+    },
+    {
+      "slam": "US Open",
+      "tour": "wta",
+      "matchId": "182589",
+      "commentaryAvailable": false,
+      "statsSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "pointHistoryCount": 0,
+      "hasCompetitorStats": false
+    }
+  ],
+  "playerImages": {
+    "supplied": 44,
+    "total": 100
+  }
+}

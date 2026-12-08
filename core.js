@@ -1,0 +1,12 @@
+export const API='https://site.api.espn.com/apis/site/v2/sports/tennis/';
+export const SLAMS=[{id:'aus',name:'Australian Open',pattern:/australian open/i,month:'01',day:'25'},{id:'rg',name:'Roland-Garros',pattern:/french open|roland.?garros/i,month:'06',day:'07'},{id:'wim',name:'Wimbledon',pattern:/wimbledon/i,month:'07',day:'12'},{id:'uso',name:'US Open',pattern:/^(us|u\.s\.) open$/i,month:'09',day:'13'}];
+export const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+export const key=p=>`${p.tour}:${p.id}`;
+export function https(raw){try{const u=new URL(raw);return u.protocol==='https:'?u.href:''}catch{return ''}}
+export function rankings(data,tour){const r=data.rankings?.find(r=>r.type===tour)||data.rankings?.[0];const players=(r?.ranks||[]).filter(x=>x.current>=1&&x.current<=50&&x.athlete?.id).map(x=>({id:String(x.athlete.id),tour,name:x.athlete.displayName,rank:x.current,points:x.points,flag:typeof x.athlete.flag==='string'?x.athlete.flag:x.athlete.flag?.href,country:x.athlete.flagAltText||x.athlete.flag?.alt,photo:x.athlete.headshot?.href||''}));if(players.length!==50||new Set(players.map(key)).size!==50)throw Error('Incomplete top 50');return {updated:r.update,players}}
+export function normalize(data,tour){const out=[];for(const event of data.events||[])for(const group of event.groupings||[]){if(group.grouping?.slug!==(tour==='atp'?'mens-singles':'womens-singles'))continue;for(const c of group.competitions||[]){out.push({...c,key:`${tour}:${event.id}:${c.id}`,tour,eventId:event.id,tournament:event.name,slam:SLAMS.find(s=>s.pattern.test(event.name))?.id,players:(c.competitors||[]).map(p=>({...p,id:String(p.id),tour,name:p.athlete?.displayName||'TBD',flag:p.athlete?.flag?.href,country:p.athlete?.flag?.alt,photo:p.athlete?.headshot?.href||''})).sort((a,b)=>a.order-b.order)})}}return out}
+export const follows=(m,pins,slams)=>slams.includes(m.slam)||m.players.some(p=>pins.some(pin=>key(pin)===key(p)));
+export function mergePins(pins,players){return pins.map(p=>{const current=players.find(x=>key(x)===key(p));return current?{...p,...current}:{...p,rank:null}})}
+export function score(p){return (p.linescores||[]).map(s=>`${s.value??s.displayValue??'–'}${s.tiebreak!=null?'('+s.tiebreak+')':''}`).join('  ')}
+export const state=m=>m.status?.type?.state||'pre';
+export async function json(url){const r=await fetch(url,{signal:AbortSignal.timeout(15000),cache:'no-store'});if(!r.ok)throw Error(`HTTP ${r.status}`);return r.json()}

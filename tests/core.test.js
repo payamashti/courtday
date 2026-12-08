@@ -1,0 +1,14 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {normalize,rankings,follows,mergePins,score,safe,https,SLAMS} from '../core.js';
+import {readFileSync} from 'node:fs';
+test('snapshot supplies 50 unique ranked singles players for each tour',()=>{const d=JSON.parse(readFileSync(new URL('../data/rankings.json',import.meta.url)));for(const tour of ['atp','wta']){const ps=d.tours[tour].players;assert.equal(ps.length,50);assert.equal(new Set(ps.map(p=>p.id)).size,50);assert.deepEqual(ps.map(p=>p.rank).sort((a,b)=>a-b),Array.from({length:50},(_,i)=>i+1))}});
+const competition={id:'m',competitors:[{id:'1',order:1,athlete:{displayName:'A'}},{id:'2',order:2,athlete:{displayName:'B'}}]};
+const payload={events:[{id:'188-2026',name:'Wimbledon',groupings:[{grouping:{slug:'mens-singles'},competitions:[competition]},{grouping:{slug:'womens-singles'},competitions:[competition]},{grouping:{slug:'mens-doubles'},competitions:[competition]}]}]};
+test('combined feeds exclude opposite tour and doubles, retaining tournament identity',()=>{for(const tour of ['atp','wta']){const ms=normalize(payload,tour);assert.equal(ms.length,1);assert.equal(ms[0].slam,'wim');assert.equal(ms[0].tour,tour);assert.equal(ms[0].eventId,'188-2026')}});
+test('player OR Slam subscriptions include both tours independently',()=>{const a=normalize(payload,'atp')[0],w=normalize(payload,'wta')[0];assert.ok(follows(a,[],['wim']));assert.ok(follows(w,[],['wim']));assert.ok(follows(a,[{id:'1',tour:'atp'}],[]));assert.equal(follows(w,[{id:'1',tour:'atp'}],[]),false);assert.equal(follows(a,[],['aus']),false)});
+test('pins remain when rank falls below fifty, and recover when returning',()=>{const p={id:'1',tour:'atp',name:'A',photo:'kept',rank:50};const dropped=mergePins([p],[]);assert.equal(dropped.length,1);assert.equal(dropped[0].rank,null);assert.equal(dropped[0].photo,'kept');assert.equal(mergePins(dropped,[{...p,rank:20}])[0].rank,20)});
+test('set scores preserve tiebreak points and walkover empty scores',()=>{assert.equal(score({linescores:[{value:7,tiebreak:9},{value:6}]}),'7(9)  6');assert.equal(score({}), '')});
+test('all four Slam identities accept source naming',()=>{assert.equal(SLAMS.find(s=>s.pattern.test('French Open')).id,'rg');assert.equal(SLAMS.find(s=>s.pattern.test('US Open')).id,'uso');assert.equal(SLAMS.length,4)});
+test('escape provider text and reject script URLs',()=>{assert.equal(safe('<img>'),'&lt;img&gt;');assert.equal(https('javascript:alert(1)'),'')});
+test('reject incomplete rankings rather than replace a good snapshot',()=>assert.throws(()=>rankings({rankings:[{ranks:[]}]},'atp')));
