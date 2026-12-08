@@ -1,5 +1,5 @@
-import {API,SLAMS,safe,key,https,rankings,normalize,follows,mergePins,score,state,json,scheduleWindow} from './core.js';
-const VERSION='1.0.1',$=id=>document.getElementById(id),STORE='courtday-follows-v1';
+import {API,SLAMS,safe,key,https,rankings,normalize,follows,mergePins,score,state,json,scheduleWindow} from './core.js?v=1.0.2';
+const VERSION='1.0.2',$=id=>document.getElementById(id),STORE='courtday-follows-v1';
 let saved={};try{saved=JSON.parse(localStorage.getItem(STORE)||'{}')||{}}catch{}
 let pins=Array.isArray(saved.players)?saved.players.filter(p=>p.id&&['atp','wta'].includes(p.tour)&&p.name):[],slams=Array.isArray(saved.slams)?saved.slams.filter(id=>SLAMS.some(s=>s.id===id)):[],catalog={},matches=[],drawMatches=[],active=null,matchRun=0,detailRun=0,drawRun=0,resultLimit=12,busy=false;
 function save(){try{localStorage.setItem(STORE,JSON.stringify({players:pins,slams}))}catch{$('updateStatus').textContent='Storage unavailable: follows will not survive closing this page.'}}
@@ -25,7 +25,7 @@ function tab(newsActive){$('matchesView').hidden=newsActive;$('setup').hidden=ne
 $('matchesTab').onclick=()=>tab(false);$('newsTab').onclick=()=>tab(true);$('newsRefresh').onclick=news;$('newsPrev').onclick=()=>$('news').scrollBy({left:-$('news').clientWidth,behavior:'smooth'});$('newsNext').onclick=()=>$('news').scrollBy({left:$('news').clientWidth,behavior:'smooth'});
 $('version').textContent=VERSION;$('checkUpdate').onclick=async()=>{try{const d=await json('./version.json?t='+Date.now());$('updateStatus').textContent=d.version===VERSION?'You have the latest version.':`Version ${d.version} available. Tap Force reload.`;await registration?.update()}catch{$('updateStatus').textContent='Unable to check for updates. Check your connection.'}};
 let registration;$('reload').onclick=async()=>{if(registration?.waiting)registration.waiting.postMessage('SKIP_WAITING');const u=new URL('./',location.href);u.searchParams.set('refresh',Date.now());location.replace(u)};
-if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').then(r=>registration=r).catch(()=>{$('updateStatus').textContent='Offline installation unavailable in this browser.'});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(r=>registration=r).catch(()=>{$('updateStatus').textContent='Offline installation unavailable in this browser.'});
 function connection(){$('connection').textContent=navigator.onLine?'Online':'Offline · live data unavailable'}window.addEventListener('online',()=>{connection();loadRankings();refreshMatches()});window.addEventListener('offline',connection);connection();
 const now=new Date();$('date').value=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');$('drawYear').value=now.getFullYear();$('drawSlam').innerHTML=SLAMS.map(s=>`<option value="${s.id}">${s.name}</option>`).join('');drawSetup();drawPins();loadRankings();refreshMatches();
 setInterval(()=>{if(!document.hidden&&navigator.onLine)refreshMatches()},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&navigator.onLine)refreshMatches()});
